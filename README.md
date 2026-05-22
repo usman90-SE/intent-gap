@@ -3,8 +3,7 @@
 An interactive front-end educational guide exploring why AI coding tools fail and how structured documentation bridges the gap between human vision and AI execution.
 
 ## 🚀 Live Demo
-[View the interactive guide here]([https://yourusername.github.io/intent-gap](https://github.com/usman90-SE/intent-gap.git)) 
-
+[View the interactive guide here](https://usman90-SE.github.io/intent-gap/)
 ## 🧠 Overview
 This project is a single-file web experience that visually breaks down "The AI Intent Gap." It demonstrates how relying on vague prompts leads to hallucinated code, and how utilizing six core documents guarantees high-quality, production-ready outputs. 
 
