@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Intent Gap | By Seerat Usman</title>
+<meta name="description" content="Why AI coding tools fail and the 6 documents that fix everything.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg2:#0d0d16;--bg3:#0f0f1a;
+  --surface:#12121e;--s2:#181828;--s3:#1e1e32;
+  --bdr:rgba(255,255,255,.07);--bdr2:rgba(255,255,255,.12);
+  --txt:#e2e8f0;--dim:#8892a4;--bright:#f8fafc;--faint:#64748b;
+  --purple:#a78bfa;--pdp:#7b5ea7;--pdk:#4c3a7a;
+  --cyan:#38bdf8;--pink:#f472b6;
+  --red:#fb7185;--green:#34d399;--amber:#fbbf24;
+  --glow-p:rgba(123,94,167,.25);--glow-c:rgba(56,189,248,.15);
+  --fd:'Bebas Neue',sans-serif;
+  --fb:'DM Sans',sans-serif;
+  --fm:'JetBrains Mono',monospace
+}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--txt);font-family:var(--fb)}
+body{overflow-x:hidden;position:relative;line-height:1.7}
+
+/* NOISE GRAIN */
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+a{color:var(--cyan);text-decoration:none}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(251,113,133,.35)}60%{box-shadow:0 0 24px 6px rgba(251,113,133,.15)}}
+@keyframes sd{0%,100%{opacity:1;transform:translate(-50%,0)}60%{opacity:.2;transform:translate(-50%,12px)}}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+@keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ===== SCROLL REVEAL ===== */
+.rv{opacity:0;transform:translateY(36px);transition:all .75s cubic-bezier(.16,1,.3,1)}
+.rv.v{opacity:1;transform:translateY(0)}
+.rv.delay-1{transition-delay:.1s}.rv.delay-2{transition-delay:.2s}
+.rv.delay-3{transition-delay:.3s}.rv.delay-4{transition-delay:.4s}
+.rv.delay-5{transition-delay:.5s}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,10,15,.75);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--bdr)}
+.nav-logo{font-family:var(--fd);font-size:1.4rem;letter-spacing:4px}
+.nav-logo .l1{color:var(--purple)}.nav-logo .l2{color:var(--cyan)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--dim);font-size:.75rem;font-family:var(--fm);letter-spacing:1.5px;
+  text-transform:uppercase;transition:color .25s}
+nav ul a:hover{color:var(--purple)}
+.nav-toggle{display:none;background:none;border:none;color:var(--txt);font-size:1.4rem;cursor:pointer;line-height:1}
+@media(max-width:768px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    background:rgba(10,10,15,.97);padding:24px 36px;gap:20px;border-bottom:1px solid var(--bdr)}
+  nav ul.open{display:flex}
+  .nav-toggle{display:block}
+}
+
+/* ===== SECTION BASE ===== */
+section{padding:96px 24px;max-width:1200px;margin:0 auto}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--bdr2),transparent)}
+.section-tag{font-family:var(--fm);font-size:.72rem;color:var(--purple);
+  text-transform:uppercase;letter-spacing:3px;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px}
+.section-tag::before{content:'//';color:var(--cyan);font-weight:700}
+.section-title{font-family:var(--fd);font-size:clamp(2.2rem,5vw,3.8rem);
+  color:var(--bright);letter-spacing:2px;margin-bottom:16px;line-height:1}
+.section-desc{color:var(--dim);font-size:1rem;max-width:640px;
+  line-height:1.8;margin-bottom:52px;font-weight:300}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;position:relative;overflow:hidden;
+  padding:80px 24px 60px;max-width:100%}
+#hero canvas{position:absolute;inset:0;z-index:0}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,rgba(123,94,167,.18) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 35% at 85% 80%,rgba(56,189,248,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 30% 30% at 15% 65%,rgba(244,114,182,.07) 0%,transparent 55%)}
+.hero-content{position:relative;z-index:1;max-width:820px}
+.hero-eyebrow{font-family:var(--fm);font-size:.75rem;color:var(--red);letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:20px;display:inline-flex;align-items:center;gap:8px;
+  opacity:0;animation:fu .8s .2s forwards}
+.hero-eyebrow::before{content:'';width:7px;height:7px;background:var(--red);
+  border-radius:50%;animation:pulse-dot 1.8s infinite}
+.hero-title{font-family:var(--fd);font-size:clamp(3.5rem,11vw,7.5rem);
+  line-height:.92;letter-spacing:4px;margin-bottom:24px;
+  opacity:0;animation:fu .8s .4s forwards}
+.hero-title .t1{color:var(--bright);display:block}
+.hero-title .t2{background:linear-gradient(135deg,var(--purple) 0%,var(--cyan) 50%,var(--pink) 100%);
+  background-size:200% 200%;animation:fu .8s .4s forwards,gradient-shift 5s ease infinite;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.hero-story{color:var(--dim);font-size:1.1rem;line-height:1.85;
+  max-width:620px;margin:0 auto 36px;font-weight:300;
+  opacity:0;animation:fu .8s .6s forwards}
+.hero-story em{color:var(--red);font-style:normal;font-weight:600}
+.hero-story strong{color:var(--bright);font-weight:500}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;
+  border-radius:50px;background:linear-gradient(135deg,var(--pdp),var(--purple));
+  color:#fff;font-family:var(--fm);font-size:.85rem;letter-spacing:2px;
+  border:none;cursor:pointer;opacity:0;animation:fu .8s .8s forwards;
+  transition:transform .3s,box-shadow .3s;text-transform:uppercase}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(123,94,167,.4);color:#fff}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  z-index:1;opacity:0;animation:fu .8s 1.2s forwards;display:flex;flex-direction:column;
+  align-items:center;gap:8px}
+.scroll-hint span.label{font-family:var(--fm);font-size:.62rem;color:var(--faint);
+  letter-spacing:3px;text-transform:uppercase}
+.scroll-mouse{width:22px;height:36px;border:1.5px solid rgba(167,139,250,.4);
+  border-radius:11px;display:flex;justify-content:center;padding-top:5px}
+.scroll-wheel{width:3px;height:7px;background:var(--purple);border-radius:2px;animation:sd 2s infinite}
+
+/* ===== CONCEPT CARDS ===== */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.concept-card{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;
+  padding:30px;position:relative;overflow:hidden;transition:all .35s}
+.concept-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.concept-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.35);
+  box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.concept-card:hover::before{transform:scaleX(1)}
+.card-icon{font-size:2rem;margin-bottom:14px;display:block;animation:float 4s ease-in-out infinite}
+.concept-card:nth-child(2) .card-icon{animation-delay:.5s}
+.concept-card:nth-child(3) .card-icon{animation-delay:1s}
+.concept-card:nth-child(4) .card-icon{animation-delay:1.5s}
+.concept-card:nth-child(5) .card-icon{animation-delay:2s}
+.concept-card:nth-child(6) .card-icon{animation-delay:2.5s}
+.concept-card h3{font-family:var(--fd);font-size:1.35rem;letter-spacing:1.5px;
+  color:var(--bright);margin-bottom:10px}
+.concept-card p{color:var(--dim);font-size:.9rem;line-height:1.65}
+
+/* ===== PIPELINE ===== */
+.pipeline-wrap{background:var(--surface);border:1px solid var(--bdr);
+  border-radius:20px;padding:36px;margin-top:40px;overflow:hidden;position:relative}
+.pipeline-wrap::after{content:'';position:absolute;top:-80px;right:-80px;
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow-p),transparent 70%);pointer-events:none}
+.pipeline-label{font-family:var(--fm);font-size:.72rem;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.pipeline-label.broken{color:var(--red)}
+.pipeline-label.fixed{color:var(--green)}
+.pipeline-label .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pipeline-label.broken .dot{background:var(--red);animation:bl 1.4s infinite}
+.pipeline-label.fixed .dot{background:var(--green)}
+
+/* Pipeline row — each node and arrow in its own column */
+.pipeline-row{display:flex;align-items:flex-start;overflow-x:auto;padding-bottom:8px;
+  -webkit-overflow-scrolling:touch;gap:0}
+.pipeline-row::-webkit-scrollbar{height:3px}
+.pipeline-row::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+.pn-col{flex-shrink:0;display:flex;flex-direction:column;align-items:center;min-width:108px}
+.pn-box{width:84px;height:84px;border-radius:14px;border:1.5px solid;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:1.7rem;gap:5px;transition:transform .3s;cursor:default}
+.pn-box:hover{transform:scale(1.07)}
+.pn-box .pct{font-family:var(--fm);font-size:.65rem;color:var(--faint);line-height:1}
+.pn-box.brain{border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.08)}
+.pn-box.doc{border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.08)}
+.pn-box.doc-green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+.pn-box.ai-bad{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.08)}
+.pn-box.ai-good{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+.pn-box.out-bad{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.1);
+  animation:sh .55s ease-in-out infinite,pr 3s infinite}
+.pn-box.out-good{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.1)}
+.pn-label{font-family:var(--fm);font-size:.68rem;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--dim);margin-top:8px;text-align:center;white-space:nowrap}
+.pn-sub{font-size:.62rem;color:var(--faint);font-style:italic;text-align:center;
+  margin-top:3px;max-width:96px;line-height:1.35}
+
+/* Arrow connector */
+.pa-col{flex-shrink:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;padding-top:22px;width:58px;gap:5px}
+.pa-step{font-family:var(--fm);font-size:.58rem;letter-spacing:.8px;
+  text-transform:uppercase;white-space:nowrap;font-weight:600;line-height:1;text-align:center}
+.pa-step.red{color:var(--red)}.pa-step.green{color:var(--green)}
+.pa-track{display:flex;align-items:center;width:100%}
+.pa-line{flex:1;height:1.5px;border-radius:2px}
+.pa-line.red{background:linear-gradient(90deg,rgba(167,139,250,.6),var(--red))}
+.pa-line.green{background:linear-gradient(90deg,rgba(52,211,153,.6),var(--green))}
+.pa-head{font-size:.75rem;line-height:1;flex-shrink:0}
+.pa-head.red{color:var(--red)}.pa-head.green{color:var(--green)}
+.gap-badge{background:rgba(251,113,133,.12);border:1px dashed rgba(251,113,133,.45);
+  border-radius:5px;padding:3px 7px;font-family:var(--fm);font-size:.58rem;
+  font-weight:700;color:var(--red);letter-spacing:.6px;white-space:nowrap;
+  animation:bl 2s infinite;margin-top:3px}
+
+.pipeline-note{margin-top:24px;padding:14px 18px;background:rgba(167,139,250,.06);
+  border:1px solid rgba(167,139,250,.2);border-radius:10px;
+  font-size:.87rem;color:var(--dim);display:flex;gap:10px;line-height:1.65}
+
+/* ===== EXAMPLES ===== */
+.examples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.ex-card{background:var(--surface);border:1px solid var(--bdr);border-radius:18px;overflow:hidden;
+  transition:transform .3s,border-color .3s}
+.ex-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.3)}
+.ex-header{padding:22px 24px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:12px}
+.ex-num{width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--pdp),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-size:1.25rem;color:#fff;flex-shrink:0}
+.ex-header h3{font-family:var(--fd);font-size:1.35rem;letter-spacing:1.5px;color:var(--bright)}
+.ex-body{padding:22px;display:flex;flex-direction:column;gap:14px}
+.ex-block{border-radius:10px;padding:14px 16px;font-size:.87rem;line-height:1.65}
+.ex-block h4{font-family:var(--fm);font-size:.65rem;letter-spacing:2.5px;
+  text-transform:uppercase;margin-bottom:7px}
+.ex-imagine{background:rgba(56,189,248,.07);border-left:3px solid var(--cyan)}
+.ex-imagine h4{color:var(--cyan)}
+.ex-prompt{background:rgba(251,191,36,.07);border-left:3px solid var(--amber)}
+.ex-prompt h4{color:var(--amber)}
+.ex-result{background:rgba(251,113,133,.07);border-left:3px solid var(--red);animation:pr 3.5s infinite}
+.ex-result h4{color:var(--red)}
+.ex-fix{background:rgba(52,211,153,.07);border-left:3px solid var(--green)}
+.ex-fix h4{color:var(--green)}
+.ex-block p{color:var(--dim)}
+.ex-block code{font-family:var(--fm);font-size:.8rem;color:var(--amber)}
+
+/* ===== SIMULATION ===== */
+#sim-wrap{background:var(--surface);border:1px solid var(--bdr);border-radius:20px;
+  padding:40px;margin-top:48px;position:relative;overflow:hidden}
+#sim-wrap::before{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;
+  border-radius:50%;background:radial-gradient(circle,var(--glow-c),transparent 70%);pointer-events:none}
+.sim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-bottom:32px}
+.sim-slider-group label{display:block;font-family:var(--fm);font-size:.75rem;
+  color:var(--dim);letter-spacing:1.5px;margin-bottom:10px}
+.sim-slider-group label span{float:right;color:var(--purple);font-weight:700;font-size:.8rem}
+.sim-slider-group input[type=range]{width:100%;height:5px;-webkit-appearance:none;
+  background:var(--s2);border-radius:3px;outline:none;cursor:pointer}
+.sim-slider-group input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;
+  width:18px;height:18px;border-radius:50%;background:var(--purple);cursor:pointer;
+  box-shadow:0 0 12px rgba(167,139,250,.5);transition:transform .2s}
+.sim-slider-group input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.sim-output{display:grid;grid-template-columns:1fr 1.6fr;gap:20px}
+@media(max-width:640px){.sim-output{grid-template-columns:1fr}}
+.sim-score-box{text-align:center;padding:28px;background:var(--bg);
+  border-radius:16px;border:1px solid var(--bdr);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px}
+.sim-score-val{font-family:var(--fd);font-size:5rem;letter-spacing:2px;
+  transition:color .4s;line-height:1}
+.sim-score-label{font-family:var(--fm);font-size:.68rem;color:var(--faint);letter-spacing:3px;text-transform:uppercase}
+.score-bar-wrap{width:100%;height:5px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-top:4px}
+.score-bar{height:100%;border-radius:3px;transition:width .5s,background .4s}
+.sim-preview{padding:22px;background:var(--bg);border-radius:16px;border:1px solid var(--bdr)}
+.sim-preview h4{font-family:var(--fm);font-size:.68rem;color:var(--purple);
+  letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+.sim-scenario{color:var(--dim);font-size:.88rem;line-height:1.75;margin-bottom:16px;min-height:72px;transition:all .3s}
+.sim-code{font-family:var(--fm);font-size:.75rem;padding:16px;border-radius:10px;
+  background:var(--s2);border:1px solid var(--bdr);color:var(--dim);
+  line-height:1.65;white-space:pre;min-height:100px;transition:border-color .3s;overflow-x:auto}
+
+/* ===== 6 DOCS ===== */
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.doc-card{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;
+  padding:30px;position:relative;overflow:hidden;transition:all .35s}
+.doc-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.4);
+  box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.doc-card .big-num{font-family:var(--fd);font-size:5rem;color:rgba(167,139,250,.08);
+  position:absolute;top:8px;right:16px;line-height:1;transition:color .35s}
+.doc-card:hover .big-num{color:rgba(167,139,250,.18)}
+.doc-card .doc-tag{font-family:var(--fm);font-size:.68rem;color:var(--cyan);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:4px}
+.doc-card h3{font-family:var(--fd);font-size:1.5rem;letter-spacing:1.5px;
+  color:var(--bright);margin-bottom:10px}
+.doc-card .doc-body{color:var(--dim);font-size:.88rem;line-height:1.6;margin-bottom:14px}
+.doc-card .doc-warn{font-family:var(--fm);font-size:.77rem;color:var(--red);
+  background:rgba(251,113,133,.07);padding:10px 14px;border-radius:8px;
+  border-left:3px solid var(--red);line-height:1.55}
+
+/* ===== WORKFLOW ===== */
+.workflow-wrap{position:relative;padding-left:52px}
+.workflow-wrap::before{content:'';position:absolute;left:20px;top:12px;bottom:12px;
+  width:2px;background:linear-gradient(to bottom,var(--purple),var(--cyan),var(--green))}
+.wf-step{position:relative;margin-bottom:36px;opacity:0;transform:translateX(-16px);
+  transition:all .6s cubic-bezier(.16,1,.3,1)}
+.wf-step.v{opacity:1;transform:translateX(0)}
+.wf-dot{position:absolute;left:-42px;top:4px;width:26px;height:26px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--purple);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:.68rem;color:var(--purple);font-weight:700;
+  box-shadow:0 0 16px rgba(123,94,167,.3);z-index:1}
+.wf-step h3{font-family:var(--fd);font-size:1.3rem;letter-spacing:1.5px;
+  color:var(--bright);margin-bottom:6px}
+.wf-step p{color:var(--dim);font-size:.9rem;line-height:1.65}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--bdr);padding:64px 24px 44px;text-align:center;
+  background:linear-gradient(to bottom,var(--bg),var(--bg2))}
+.footer-brand{font-family:var(--fd);font-size:clamp(2rem,5vw,3.5rem);letter-spacing:5px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan),var(--pink));
+  background-size:200% 200%;animation:gradient-shift 5s ease infinite;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.footer-name{font-family:var(--fm);font-size:.82rem;color:var(--dim);letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:4px}
+.footer-tagline{font-family:var(--fb);font-size:.9rem;color:var(--faint);
+  font-weight:300;margin-bottom:28px}
+.footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.footer-links a{color:var(--faint);font-family:var(--fm);font-size:.72rem;
+  letter-spacing:1.5px;text-transform:uppercase;transition:color .25s}
+.footer-links a:hover{color:var(--purple)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  section{padding:72px 18px}
+  .examples-grid{grid-template-columns:1fr}
+  .docs-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo"><span class="l1">INTENT</span><span class="l2">GAP</span></div>
+  <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')">&#9776;</button>
+  <ul>
+    <li><a href="#hero">Story</a></li>
+    <li><a href="#gap">The Gap</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#examples">Examples</a></li>
+    <li><a href="#sim">Simulate</a></li>
+    <li><a href="#docs">6 Docs</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Every developer has lived this moment</p>
+    <h1 class="hero-title">
+      <span class="t1">THE AI</span>
+      <span class="t2">INTENT GAP</span>
+    </h1>
+    <p class="hero-story">
+      It's <em>2 AM</em>. You've been fighting your AI coding tool for <em>3 hours</em>.
+      The output is completely wrong. Nothing matches what you imagined.
+      You've rewritten the prompt six times. You're about to give up.<br><br>
+      But here's the truth — <strong>the AI was never broken.</strong>
+      <em>Your communication was.</em>
+    </p>
+    <a href="#gap" class="hero-btn">↓ Discover the Fix</a>
+  </div>
+  <div class="scroll-hint">
+    <span class="label">Scroll</span>
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== THE GAP ===== -->
+<section id="gap">
+  <div class="rv"><p class="section-tag">Act 2 — The Realization</p></div>
+  <div class="rv"><h2 class="section-title">THE AI WAS NEVER BROKEN</h2></div>
+  <div class="rv"><p class="section-desc">Every frustrating AI output has the same root cause: a gap between what's in your head and what the AI actually knows. We call this <strong style="color:var(--purple)">The Intent Gap</strong>.</p></div>
+  <div class="concept-grid">
+    <div class="concept-card rv delay-1">
+      <span class="card-icon">🧠</span>
+      <h3>YOUR VISION IS INVISIBLE</h3>
+      <p>You see the full app in your mind — colors, layout, features, flow. But AI sees nothing until you write it down. Your imagination is not a prompt.</p>
+    </div>
+    <div class="concept-card rv delay-2">
+      <span class="card-icon">💬</span>
+      <h3>PROMPTS ARE NOT SPECS</h3>
+      <p>"Build me a task app" contains zero information about design, tech stack, auth, or database. AI fills every blank with random guesses.</p>
+    </div>
+    <div class="concept-card rv delay-3">
+      <span class="card-icon">⚡</span>
+      <h3>ASSUMPTIONS MULTIPLY</h3>
+      <p>Every detail you skip becomes an assumption AI makes for you. 10 missing details = 10 wrong decisions = code you'll spend days rewriting.</p>
+    </div>
+    <div class="concept-card rv delay-4">
+      <span class="card-icon">📄</span>
+      <h3>DOCUMENTS = CONTEXT</h3>
+      <p>Professional developers don't write better prompts — they write better documents. Six documents close the Intent Gap permanently.</p>
+    </div>
+    <div class="concept-card rv delay-5">
+      <span class="card-icon">🎯</span>
+      <h3>FIRST ATTEMPT QUALITY</h3>
+      <p>With proper docs, AI generates production-ready code on the first try. No more 3 AM debugging sessions. No more painful rewrites.</p>
+    </div>
+    <div class="concept-card rv delay-5">
+      <span class="card-icon">🚀</span>
+      <h3>SHIP LIKE A PRO</h3>
+      <p>The gap between junior and senior isn't coding skill — it's planning skill. Documents are your secret weapon to shipping faster.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== PIPELINE ===== -->
+<section id="pipeline">
+  <div class="rv"><p class="section-tag">Visual Breakdown</p></div>
+  <div class="rv"><h2 class="section-title">HOW THE GAP BREAKS EVERYTHING</h2></div>
+  <div class="rv"><p class="section-desc">The same workflow — broken vs. fixed. The only difference? Documentation.</p></div>
+
+  <!-- BROKEN -->
+  <div class="pipeline-wrap rv" style="margin-bottom:28px">
+    <div class="pipeline-label broken">
+      <span class="dot"></span> Without Documentation — Broken Path
+    </div>
+    <div class="pipeline-row">
+      <div class="pn-col">
+        <div class="pn-box brain">🧠<span class="pct">100%</span></div>
+        <div class="pn-label">Your Brain</div>
+        <div class="pn-sub">Full vision, all detail</div>
+      </div>
+      <div class="pa-col">
+        <div class="pa-step red">You Type</div>
+        <div class="pa-track"><div class="pa-line red"></div><div class="pa-head red">▶</div></div>
+        <div class="gap-badge">⚡ GAP #1</div>
+      </div>
+      <div class="pn-col">
+        <div class="pn-box doc" style="border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.06)">📝<span class="pct">~15%</span></div>
+        <div class="pn-label">Vague Prompt</div>
+        <div class="pn-sub">15% of vision captured</div>
+      </div>
+      <div class="pa-col">
+        <div class="pa-step red">AI Reads</div>
+        <div class="pa-track"><div class="pa-line red"></div><div class="pa-head red">▶</div></div>
+        <div class="gap-badge">⚡ GAP #2</div>
+      </div>
+      <div class="pn-col">
+        <div class="pn-box ai-bad">🤖<span class="pct">guesses</span></div>
+        <div class="pn-label">AI Model</div>
+        <div class="pn-sub">Fills gaps with assumptions</div>
+      </div>
+      <div class="pa-col">
+        <div class="pa-step red">Builds</div>
+        <div class="pa-track"><div class="pa-line red"></div><div class="pa-head red">▶</div></div>
+        <div class="gap-badge">⚡ GAP #3</div>
+      </div>
+      <div class="pn-col">
+        <div class="pn-box out-bad">💥<span class="pct">wrong</span></div>
+        <div class="pn-label">Output</div>
+        <div class="pn-sub">Nothing you imagined</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED -->
+  <div class="pipeline-wrap rv">
+    <div class="pipeline-label fixed">
+      <span class="dot"></span> With 6 Documents — Fixed Path
+    </div>
+    <div class="pipeline-row">
+      <div class="pn-col">
+        <div class="pn-box brain">🧠<span class="pct">100%</span></div>
+        <div class="pn-label">Your Brain</div>
+        <div class="pn-sub">Full vision retained</div>
+      </div>
+      <div class="pa-col">
+        <div class="pa-step green">6 Docs</div>
+        <div class="pa-track"><div class="pa-line green"></div><div class="pa-head green">▶</div></div>
+      </div>
+      <div class="pn-col">
+        <div class="pn-box doc-green">📄<span class="pct">~90%</span></div>
+        <div class="pn-label">Structured Docs</div>
+        <div class="pn-sub">Vision fully captured</div>
+      </div>
+      <div class="pa-col">
+        <div class="pa-step green">Full CTX</div>
+        <div class="pa-track"><div class="pa-line green"></div><div class="pa-head green">▶</div></div>
+      </div>
+      <div class="pn-col">
+        <div class="pn-box ai-good">🤖<span class="pct">accurate</span></div>
+        <div class="pn-label">AI Model</div>
+        <div class="pn-sub">No guessing needed</div>
+      </div>
+      <div class="pa-col">
+        <div class="pa-step green">Builds</div>
+        <div class="pa-track"><div class="pa-line green"></div><div class="pa-head green">▶</div></div>
+      </div>
+      <div class="pn-col">
+        <div class="pn-box out-good">✅<span class="pct">match</span></div>
+        <div class="pn-label">Output</div>
+        <div class="pn-sub">Exactly what you wanted</div>
+      </div>
+    </div>
+    <div class="pipeline-note">
+      💡 The AI isn't broken. The gap between your imagination and your instructions is the problem. Documents are the bridge that closes it forever.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== EXAMPLES ===== -->
+<section id="examples">
+  <div class="rv"><p class="section-tag">Real-World Proof</p></div>
+  <div class="rv"><h2 class="section-title">TWO DEVELOPERS, TWO OUTCOMES</h2></div>
+  <div class="rv"><p class="section-desc">Same goal. Same AI tool. Wildly different results. The only variable? Documentation.</p></div>
+  <div class="examples-grid">
+
+    <div class="ex-card rv">
+      <div class="ex-header">
+        <div class="ex-num">1</div>
+        <h3>THE PORTFOLIO WEBSITE</h3>
+      </div>
+      <div class="ex-body">
+        <div class="ex-block ex-imagine">
+          <h4>What They Imagined</h4>
+          <p>A sleek dark-themed portfolio with animated hero, project cards with hover effects, smooth scrolling, contact form, and responsive mobile layout inspired by Linear.app.</p>
+        </div>
+        <div class="ex-block ex-prompt">
+          <h4>The Vague Prompt</h4>
+          <p><code>"Build me a portfolio website"</code></p>
+        </div>
+        <div class="ex-block ex-result">
+          <h4>What AI Actually Built</h4>
+          <p>A light-themed Times New Roman page with centered H1, bulleted project list, no animations, no responsive design, and a mailto link instead of a form.</p>
+        </div>
+        <div class="ex-block ex-fix">
+          <h4>The Fix — Documented Prompt</h4>
+          <p>PRD with design goals + TRD specifying Next.js + Tailwind + UI/UX brief with dark theme, Inter font, #7b5ea7 accent + App Flow with all sections mapped.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card rv delay-2">
+      <div class="ex-header">
+        <div class="ex-num">2</div>
+        <h3>THE TASK MANAGER APP</h3>
+      </div>
+      <div class="ex-body">
+        <div class="ex-block ex-imagine">
+          <h4>What They Imagined</h4>
+          <p>A Notion-style task manager with kanban boards, drag-and-drop, user auth, real-time sync, dark mode, and a PostgreSQL backend with Supabase.</p>
+        </div>
+        <div class="ex-block ex-prompt">
+          <h4>The Vague Prompt</h4>
+          <p><code>"Build a task manager app with AI"</code></p>
+        </div>
+        <div class="ex-block ex-result">
+          <h4>What AI Actually Built</h4>
+          <p>A simple to-do list with localStorage, no auth, no database, no drag-and-drop, random CSS framework, and a single-page layout with no navigation.</p>
+        </div>
+        <div class="ex-block ex-fix">
+          <h4>The Fix — Documented Prompt</h4>
+          <p>PRD defining kanban + auth + real-time + TRD choosing Next.js + Supabase + Backend Schema with users/projects/tasks tables + App Flow with 6 screens.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SIMULATION ===== -->
+<section id="sim">
+  <div class="rv"><p class="section-tag">Interactive Lab</p></div>
+  <div class="rv"><h2 class="section-title">SIMULATE THE INTENT GAP</h2></div>
+  <div class="rv"><p class="section-desc">Drag the sliders and watch how prompt specificity, hidden assumptions, and AI context level combine to affect your output quality in real time.</p></div>
+  <div id="sim-wrap" class="rv">
+    <div class="sim-controls">
+      <div class="sim-slider-group">
+        <label>📝 Prompt Specificity <span id="v1">50</span></label>
+        <input type="range" id="s1" min="0" max="100" value="50">
+      </div>
+      <div class="sim-slider-group">
+        <label>🙈 Hidden Assumptions <span id="v2">50</span></label>
+        <input type="range" id="s2" min="0" max="100" value="50">
+      </div>
+      <div class="sim-slider-group">
+        <label>🤖 AI Context Level <span id="s3l">50</span></label>
+        <input type="range" id="s3" min="0" max="100" value="50">
+      </div>
+    </div>
+    <div class="sim-output">
+      <div class="sim-score-box">
+        <div class="sim-score-val" id="scoreVal">50%</div>
+        <div class="score-bar-wrap"><div class="score-bar" id="scoreBar" style="width:50%"></div></div>
+        <div class="sim-score-label">Output Quality Score</div>
+      </div>
+      <div class="sim-preview">
+        <h4>Scenario Preview</h4>
+        <div class="sim-scenario" id="scenarioText">Adjust the sliders to simulate different developer scenarios...</div>
+        <div class="sim-code" id="aiOutputBox">// AI output preview...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== 6 DOCUMENTS ===== -->
+<section id="docs">
+  <div class="rv"><p class="section-tag">Act 3 — The Solution</p></div>
+  <div class="rv"><h2 class="section-title">THE 6 DOCUMENTS THAT CHANGE EVERYTHING</h2></div>
+  <div class="rv"><p class="section-desc">Each document gives AI a specific piece of context it literally cannot guess on its own. Skip one and you reopen a gap.</p></div>
+  <div class="docs-grid">
+    <div class="doc-card rv delay-1">
+      <span class="big-num">01</span>
+      <p class="doc-tag">PRD</p>
+      <h3>PRODUCT REQUIREMENTS</h3>
+      <p class="doc-body">Tells AI what the app does, who uses it, what problems it solves, core features, and success metrics. The foundation everything else is built on.</p>
+      <p class="doc-warn">⚠ Skip this → AI guesses your entire product vision. Every feature becomes a coin flip.</p>
+    </div>
+    <div class="doc-card rv delay-2">
+      <span class="big-num">02</span>
+      <p class="doc-tag">TRD</p>
+      <h3>TECHNICAL REQUIREMENTS</h3>
+      <p class="doc-body">Tells AI the exact tech stack: frontend framework, backend, database, hosting, authentication, and third-party APIs.</p>
+      <p class="doc-warn">⚠ Skip this → AI picks random frameworks. Next.js mixed with Express mixed with Firebase chaos.</p>
+    </div>
+    <div class="doc-card rv delay-3">
+      <span class="big-num">03</span>
+      <p class="doc-tag">APP FLOW</p>
+      <h3>APPLICATION FLOW</h3>
+      <p class="doc-body">Tells AI every screen, navigation path, login flow, dashboard layout, error state, and redirect. Every click mapped out.</p>
+      <p class="doc-warn">⚠ Skip this → AI creates disconnected pages with broken navigation and missing screens.</p>
+    </div>
+    <div class="doc-card rv delay-1">
+      <span class="big-num">04</span>
+      <p class="doc-tag">UI/UX</p>
+      <h3>UI/UX DESIGN BRIEF</h3>
+      <p class="doc-body">Tells AI the visual language: color palette, typography, spacing, dark/light mode, component styles, and design inspiration references.</p>
+      <p class="doc-warn">⚠ Skip this → AI defaults to generic Bootstrap. Your premium app looks like a 2015 template.</p>
+    </div>
+    <div class="doc-card rv delay-2">
+      <span class="big-num">05</span>
+      <p class="doc-tag">DB SCHEMA</p>
+      <h3>BACKEND SCHEMA</h3>
+      <p class="doc-body">Tells AI every database table, field relationship, user role, auth rule, and security policy. Prevents data structure nightmares.</p>
+      <p class="doc-warn">⚠ Skip this → AI creates flat data with no relationships. User data leaks between accounts.</p>
+    </div>
+    <div class="doc-card rv delay-3">
+      <span class="big-num">06</span>
+      <p class="doc-tag">IMP PLAN</p>
+      <h3>IMPLEMENTATION PLAN</h3>
+      <p class="doc-body">Tells AI the exact build order: setup first, then auth, then features, then UI polish, then testing, then deployment. No random sequencing.</p>
+      <p class="doc-warn">⚠ Skip this → AI builds in random order. Dependencies break. You debug for days.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== WORKFLOW ===== -->
+<section id="workflow">
+  <div class="rv"><p class="section-tag">Act 4 — The Battle Plan</p></div>
+  <div class="rv"><h2 class="section-title">YOUR 7-STEP WORKFLOW</h2></div>
+  <div class="rv"><p class="section-desc">Follow this exact sequence. Every step feeds the next. Skip nothing. This is how professionals ship products that work first time.</p></div>
+  <div class="workflow-wrap">
+    <div class="wf-step">
+      <div class="wf-dot">1</div>
+      <h3>WRITE THE PRD</h3>
+      <p>Define your product: name, tagline, target users, problem statement, core features, and success metrics. This is your north star for everything that follows.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-dot">2</div>
+      <h3>WRITE THE TRD</h3>
+      <p>Lock in your tech stack: frontend, backend, database, hosting, auth, and APIs. No random framework roulette. Every choice justified and documented.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-dot">3</div>
+      <h3>MAP THE APP FLOW</h3>
+      <p>Draw every screen. Define every navigation path. Login → Dashboard → Features → Settings → Error States. If you can't map it, you don't know your app yet.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-dot">4</div>
+      <h3>DESIGN THE UI/UX BRIEF</h3>
+      <p>Set your visual identity: colors, fonts, spacing, dark mode, component styles. Reference real apps you admire. Leave nothing for AI to guess.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-dot">5</div>
+      <h3>CREATE BACKEND SCHEMA</h3>
+      <p>Define every table, relationship, and security rule before writing a line of code. Users → Projects → Tasks → Comments. Changing this mid-build breaks everything.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-dot">6</div>
+      <h3>WRITE IMPLEMENTATION PLAN</h3>
+      <p>Set the build sequence: Setup → Database → Auth → Core Features → UI Polish → Testing → Deploy. Build on solid foundations, never on sand.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-dot">7</div>
+      <h3>PASTE ALL 6 DOCS INTO AI — THEN CODE</h3>
+      <p>Feed everything to your AI tool at once. Watch it generate production-ready code that actually matches your vision. <strong style="color:var(--green)">This is how professionals use AI. Ship it.</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-brand">DESIGN BY SEERAT USMAN</div>
+  <p class="footer-name">Educational Guide · The AI Intent Gap</p>
+  <p class="footer-tagline">Bridging the gap between human vision and AI execution</p>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#gap">The Gap</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#examples">Examples</a>
+    <a href="#sim">Simulator</a>
+    <a href="#docs">6 Documents</a>
+    <a href="#workflow">Workflow</a>
+  </div>
+</footer>
+
+<script>
+/* ===== PARTICLE CANVAS (from Opus 4.6) ===== */
+!function(){
+  const c=document.getElementById('particles'),x=c.getContext('2d');
+  let w,h,pts=[];
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight}
+  addEventListener('resize',rs);rs();
+  for(let i=0;i<90;i++)pts.push({
+    x:Math.random()*w,y:Math.random()*h,
+    r:Math.random()*1.8+.4,
+    dx:(Math.random()-.5)*.28,dy:(Math.random()-.5)*.28,
+    o:Math.random()*.45+.08
+  });
+  (function d(){
+    x.clearRect(0,0,w,h);
+    pts.forEach(p=>{
+      p.x+=p.dx;p.y+=p.dy;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;
+      if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);
+      x.fillStyle=`rgba(167,139,250,${p.o})`;x.fill()
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dist=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+      if(dist<130){
+        x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);
+        x.strokeStyle=`rgba(167,139,250,${.07*(1-dist/130)})`;
+        x.lineWidth=.8;x.stroke()
+      }
+    }
+    requestAnimationFrame(d)
+  })()
+}();
+
+/* ===== SCROLL REVEAL ===== */
+const ob=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')})
+},{threshold:.12});
+document.querySelectorAll('.rv,.wf-step').forEach(el=>ob.observe(el));
+
+/* ===== SIMULATION (Opus logic + my design) ===== */
+!function(){
+  const s1=document.getElementById('s1'),
+        s2=document.getElementById('s2'),
+        s3=document.getElementById('s3'),
+        v1=document.getElementById('v1'),
+        v2=document.getElementById('v2'),
+        s3l=document.getElementById('s3l'),
+        sv=document.getElementById('scoreVal'),
+        sb=document.getElementById('scoreBar'),
+        st=document.getElementById('scenarioText'),
+        ab=document.getElementById('aiOutputBox');
+
+  const states=[
+    {lo:0,hi:15,color:'var(--red)',
+     desc:"You typed a one-line prompt with zero context. AI has absolutely no idea what you want — guessing the tech stack, the design, the database, everything.",
+     code:"// AI Output:\nfunction App() {\n  return <div>Hello World</div>\n}\n// No auth, no DB, no styling.\n// Stack: random guess (Create React App)\n// Design: browser defaults\n// Result: start over."},
+    {lo:16,hi:35,color:'var(--red)',
+     desc:"Some details but massive gaps remain. AI fills every missing detail with random defaults — wrong framework, wrong styling, missing features.",
+     code:"// AI Output:\nconst app = express()      // wanted Next.js\napp.use(bodyParser)        // deprecated\n// Auth: localStorage only  // no security\n// DB: none found\n// Theme: light mode default\n// ~15% matches your vision"},
+    {lo:36,hi:55,color:'var(--amber)',
+     desc:"Some requirements specified but key documents skipped. AI gets the rough idea but misses navigation, data relationships, and all UI detail.",
+     code:"// AI Output:\n// Basic CRUD: ✓\n// Auth (wrong provider): ✗\n// Styling (wrong theme): ✗\n// Missing 3 of 6 screens: ✗\n// DB schema: flat (no relations)\n// ~40% matches vision"},
+    {lo:56,hi:75,color:'var(--cyan)',
+     desc:"Most documentation provided. AI understands the structure well but makes mistakes in thin areas — UI details, edge cases, auth configuration.",
+     code:"// AI Output:\n// Framework: correct ✓\n// Auth: working ✓\n// DB schema: correct ✓\n// Dark theme: applied ✓\n// Missing: error states\n// Minor spacing issues\n// ~75% production ready"},
+    {lo:76,hi:90,color:'var(--green)',
+     desc:"All 6 documents with solid detail. AI generates clean, production-ready code matching your vision almost exactly. Minor polish needed.",
+     code:"// AI Output:\n// Architecture: ✓ perfect\n// Auth + DB: ✓ production ready\n// All screens: ✓ built\n// Design system: ✓ matched\n// Edge cases: mostly covered\n// Ready after light review ✓"},
+    {lo:91,hi:100,color:'var(--green)',
+     desc:"Complete documentation with edge cases, error states, and design tokens. Virtually production-ready on the first attempt. This is professional level.",
+     code:"// AI Output — SHIP IT 🚀\n// Every feature: ✓ implemented\n// Every screen: ✓ pixel-perfect\n// Auth + DB + API: ✓ bulletproof\n// Tests: ✓ included\n// Mobile responsive: ✓\n// Deploy with full confidence."}
+  ];
+
+  function update(){
+    const p=+s1.value,a=+s2.value,ctx=+s3.value;
+    v1.textContent=p;v2.textContent=a;s3l.textContent=ctx;
+    const score=Math.round(Math.max(0,Math.min(100,p*.4+(100-a)*.3+ctx*.3)));
+    const state=states.find(s=>score>=s.lo&&score<=s.hi)||states[0];
+    sv.textContent=score+'%';
+    sv.style.color=state.color;
+    sb.style.width=score+'%';
+    sb.style.background=state.color;
+    sb.style.boxShadow=`0 0 12px ${state.color}`;
+    st.textContent=state.desc;
+    ab.textContent=state.code;
+    ab.style.borderColor=state.color;
+    ab.style.color=score>55?'var(--green)':score>35?'var(--amber)':'var(--red)';
+  }
+  s1.oninput=s2.oninput=s3.oninput=update;
+  update();
+}();
+
+/* ===== NAV CLOSE ON CLICK ===== */
+document.querySelectorAll('nav ul a').forEach(a=>{
+  a.onclick=()=>document.querySelector('nav ul').classList.remove('open')
+});
+</script>
+</body>
+</html>
